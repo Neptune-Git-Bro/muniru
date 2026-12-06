@@ -2,932 +2,725 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080b14">
-    <meta name="description" content="Bashiru Muniru is a frontend developer building responsive websites and useful digital experiences.">
-    <title>Bashiru Muniru | Frontend Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="Bashiru Muniru is a frontend developer building responsive websites and useful digital experiences.">
+<title>Bashiru Muniru | Frontend Developer</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif']
-                    },
-                    colors: {
-                        ink: '#080b14',
-                        panel: '#101624',
-                        accent: '#8b7cff',
-                        muted: '#929bad'
-                    }
-                }
-            }
-        }
-    </script>
+<script>
+tailwind.config = {
+ theme: {
+  extend: {
+   fontFamily: {
+    sans: ['DM Sans','sans-serif'],
+    display: ['Space Grotesk','sans-serif']
+   }
+  }
+ }
+}
+</script>
 
-    <style>
-        :root {
-            color-scheme: dark;
-            --background: #080b14;
-            --panel: #101624;
-            --accent: #8b7cff;
-            --text: #f4f5fb;
-            --muted: #929bad;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
-
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: 'DM Sans', sans-serif;
-            overflow-x: hidden;
-        }
-
-        ::selection {
-            background: rgba(139, 124, 255, .35);
-            color: white;
-        }
-
-        .display-font {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .gradient-text {
-            background: linear-gradient(110deg, #a99cff, #7cbdff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .glass {
-            background: rgba(16, 22, 36, .78);
-            border: 1px solid rgba(255, 255, 255, .08);
-            backdrop-filter: blur(16px);
-        }
-
-        .section-label {
-            color: #a99cff;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .section-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2rem, 5vw, 3.25rem);
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -1.5px;
-        }
-
-        .nav-link {
-            color: #aab2c2;
-            transition: color .2s ease;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: white;
-        }
-
-        .primary-btn {
-            background: linear-gradient(110deg, #8b7cff, #6d8dff);
-            color: white;
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-
-        .primary-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(139, 124, 255, .25);
-        }
-
-        .secondary-btn {
-            border: 1px solid rgba(255,255,255,.16);
-            color: #f4f5fb;
-            transition: background .2s ease, border .2s ease;
-        }
-
-        .secondary-btn:hover {
-            background: rgba(255,255,255,.07);
-            border-color: rgba(139,124,255,.6);
-        }
-
-        .hero-glow {
-            position: absolute;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            background: rgba(108, 91, 255, .13);
-            filter: blur(110px);
-            pointer-events: none;
-        }
-
-        .profile-frame {
-            position: relative;
-            padding: 8px;
-            border-radius: 28px;
-            background: linear-gradient(145deg, #8b7cff, #29365d, #151d31);
-        }
-
-        .profile-frame img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 21px;
-        }
-
-        .card {
-            background: linear-gradient(145deg, rgba(20,28,44,.95), rgba(13,18,30,.95));
-            border: 1px solid rgba(255,255,255,.075);
-            border-radius: 20px;
-            transition: transform .25s ease, border-color .25s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(139,124,255,.4);
-        }
-
-        .skill-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            background: rgba(255,255,255,.045);
-            border: 1px solid rgba(255,255,255,.075);
-            color: #d6dbea;
-            font-size: 13px;
-        }
-
-        .project-image {
-            width: 100%;
-            height: 205px;
-            object-fit: cover;
-            background: #151d31;
-            border-radius: 13px;
-        }
-
-        .project-filter {
-            border: 1px solid rgba(255,255,255,.12);
-            color: #aab2c2;
-            padding: 9px 16px;
-            border-radius: 30px;
-            font-size: 13px;
-            transition: all .2s ease;
-        }
-
-        .project-filter.active,
-        .project-filter:hover {
-            background: rgba(139,124,255,.17);
-            border-color: #8b7cff;
-            color: white;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 14px 15px;
-            border-radius: 11px;
-            background: #0b1120;
-            border: 1px solid rgba(255,255,255,.12);
-            color: white;
-            outline: none;
-            transition: border .2s ease;
-        }
-
-        .form-input:focus {
-            border-color: #8b7cff;
-        }
-
-        .form-input::placeholder {
-            color: #737f94;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity .65s ease, transform .65s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .timeline-line {
-            position: absolute;
-            left: 8px;
-            top: 12px;
-            bottom: 12px;
-            width: 1px;
-            background: rgba(139,124,255,.35);
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: 2px;
-            top: 7px;
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            background: #8b7cff;
-            box-shadow: 0 0 15px rgba(139,124,255,.6);
-        }
-
-        #mobile-menu {
-            display: none;
-        }
-
-        #mobile-menu.open {
-            display: block;
-        }
-
-        @media (max-width: 768px) {
-            .hero-glow {
-                width: 250px;
-                height: 250px;
-            }
-
-            .project-image {
-                height: 190px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-                animation-duration: .01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
-    </style>
+<style>
+:root {
+ color-scheme: dark;
+ --background: #080b14;
+ --accent: #8b7cff;
+ --muted: #929bad;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+ margin: 0;
+ background: var(--background);
+ color: #f4f5fb;
+ font-family: 'DM Sans', sans-serif;
+ overflow-x: hidden;
+}
+::selection { background: rgba(139,124,255,.35); color: white; }
+.display-font { font-family: 'Space Grotesk', sans-serif; }
+.gradient-text {
+ background: linear-gradient(110deg,#a99cff,#7cbdff);
+ -webkit-background-clip: text;
+ background-clip: text;
+ color: transparent;
+}
+.glass {
+ background: rgba(16,22,36,.82);
+ border: 1px solid rgba(255,255,255,.08);
+ backdrop-filter: blur(16px);
+}
+.section-label {
+ color: #a99cff;
+ font-size: 12px;
+ font-weight: 700;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+}
+.section-title {
+ font-family: 'Space Grotesk',sans-serif;
+ font-size: clamp(2rem,5vw,3.25rem);
+ font-weight: 700;
+ line-height: 1.15;
+ letter-spacing: -1.5px;
+}
+.nav-link { color: #aab2c2; transition: color .2s; }
+.nav-link:hover,.nav-link.active { color: white; }
+.primary-btn {
+ background: linear-gradient(110deg,#8b7cff,#6d8dff);
+ color: white;
+ transition: .2s;
+}
+.primary-btn:hover {
+ transform: translateY(-3px);
+ box-shadow: 0 12px 35px rgba(139,124,255,.25);
+}
+.secondary-btn {
+ border: 1px solid rgba(255,255,255,.16);
+ color: #f4f5fb;
+ transition: .2s;
+}
+.secondary-btn:hover {
+ background: rgba(255,255,255,.07);
+ border-color: rgba(139,124,255,.6);
+}
+.hero-glow {
+ position: absolute;
+ width: 420px;
+ height: 420px;
+ border-radius: 50%;
+ background: rgba(108,91,255,.13);
+ filter: blur(110px);
+ pointer-events: none;
+}
+.profile-frame {
+ padding: 8px;
+ border-radius: 28px;
+ background: linear-gradient(145deg,#8b7cff,#29365d,#151d31);
+}
+.profile-frame img {
+ display: block;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ border-radius: 21px;
+}
+.card {
+ background: linear-gradient(145deg,rgba(20,28,44,.95),rgba(13,18,30,.95));
+ border: 1px solid rgba(255,255,255,.075);
+ border-radius: 20px;
+ transition: transform .25s,border-color .25s;
+}
+.card:hover {
+ transform: translateY(-5px);
+ border-color: rgba(139,124,255,.4);
+}
+.skill-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ padding: 10px 14px;
+ border-radius: 10px;
+ background: rgba(255,255,255,.045);
+ border: 1px solid rgba(255,255,255,.075);
+ color: #d6dbea;
+ font-size: 13px;
+}
+.project-icon {
+ height: 190px;
+ border-radius: 13px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: linear-gradient(145deg,rgba(139,124,255,.16),rgba(16,22,36,.95));
+ border: 1px solid rgba(255,255,255,.07);
+}
+.project-icon i {
+ font-size: 48px;
+ color: #a99cff;
+ transition: transform .3s;
+}
+.project-card:hover .project-icon i { transform: scale(1.12); }
+.project-filter {
+ border: 1px solid rgba(255,255,255,.12);
+ color: #aab2c2;
+ padding: 9px 16px;
+ border-radius: 30px;
+ font-size: 13px;
+ transition: .2s;
+}
+.project-filter.active,.project-filter:hover {
+ background: rgba(139,124,255,.17);
+ border-color: #8b7cff;
+ color: white;
+}
+.form-input {
+ width: 100%;
+ padding: 14px 15px;
+ border-radius: 11px;
+ background: #0b1120;
+ border: 1px solid rgba(255,255,255,.12);
+ color: white;
+ outline: none;
+}
+.form-input:focus { border-color: #8b7cff; }
+.form-input::placeholder { color: #737f94; }
+.reveal {
+ opacity: 0;
+ transform: translateY(22px);
+ transition: opacity .65s,transform .65s;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+#mobile-menu { display: none; }
+#mobile-menu.open { display: block; }
+@media(max-width:768px) {
+ .hero-glow { width: 250px; height: 250px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  scroll-behavior: auto !important;
+  transition-duration: .01ms !important;
+ }
+ .reveal { opacity: 1; transform: none; }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass">
-        <nav class="max-w-7xl mx-auto px-5 md:px-8 h-[76px] flex items-center justify-between">
-            <a href="#home" class="display-font text-xl md:text-2xl font-bold tracking-tight">
-                Bashiru<span class="gradient-text"> Muniru</span>
-            </a>
-
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#services" class="nav-link">Services</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-
-            <a href="#contact" class="hidden md:inline-flex primary-btn px-5 py-2.5 rounded-full text-sm font-semibold">
-                Let's Talk
-            </a>
-
-            <button id="menu-button" class="md:hidden text-xl p-2" aria-label="Open navigation menu" aria-expanded="false">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </nav>
-
-        <div id="mobile-menu" class="md:hidden px-5 pb-5 border-t border-white/10">
-            <div class="flex flex-col gap-4 pt-5 text-sm">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#services" class="nav-link">Services</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </header>
-
-    <main>
-
-        <!-- Hero -->
-        <section id="home" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
-            <div class="hero-glow top-10 -left-40"></div>
-            <div class="hero-glow bottom-0 right-0"></div>
-
-            <div class="relative max-w-7xl mx-auto px-5 md:px-8 w-full grid md:grid-cols-2 gap-14 items-center">
-                <div class="reveal">
-                    <p class="section-label mb-5">Frontend Developer</p>
-
-                    <h1 class="display-font text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight">
-                        Building ideas into
-                        <span class="gradient-text">digital experiences.</span>
-                    </h1>
-
-                    <p class="text-muted text-base md:text-lg leading-8 mt-7 max-w-xl">
-                        I'm Bashiru Muniru, a frontend developer passionate about creating responsive websites, useful digital products and experiences that make a difference.
-                    </p>
-
-                    <div class="flex flex-wrap gap-4 mt-9">
-                        <a href="#projects" class="primary-btn rounded-full px-7 py-3.5 font-semibold text-sm">
-                            Explore My Work <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
-                        </a>
-                        <a href="#contact" class="secondary-btn rounded-full px-7 py-3.5 font-semibold text-sm">
-                            Get In Touch
-                        </a>
-                    </div>
-
-                    <div class="flex items-center gap-5 mt-10 text-xl text-gray-400">
-                        <a href="https://github.com/Neptune-Git-Bro" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-white transition">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
-                        <a href="https://www.facebook.com/profile.php?id=61579705893233" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-white transition">
-                            <i class="fa-brands fa-facebook"></i>
-                        </a>
-                        <a href="https://www.tiktok.com/@mr_moontoshi" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hover:text-white transition">
-                            <i class="fa-brands fa-tiktok"></i>
-                        </a>
-                        <a href="https://t.me/Neptune_114" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="hover:text-white transition">
-                            <i class="fa-brands fa-telegram"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="reveal flex justify-center md:justify-end">
-                    <div class="relative w-full max-w-[390px]">
-                        <div class="absolute -inset-5 rounded-full bg-violet-500/10 blur-3xl"></div>
-                        <div class="profile-frame aspect-[4/5] max-h-[490px] relative">
-                            <img src="img2.jpg" alt="Portrait of Bashiru Muniru" loading="eager">
-                        </div>
-                        <div class="glass absolute -bottom-5 -left-5 sm:-left-10 rounded-2xl p-4 shadow-xl">
-                            <p class="text-xs text-muted">My focus</p>
-                            <p class="font-semibold mt-1">Learning. Building. Improving.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Quick facts -->
-        <section class="border-y border-white/10 bg-white/[0.015]">
-            <div class="max-w-7xl mx-auto px-5 md:px-8 py-8 grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div>
-                    <p class="display-font text-3xl font-bold gradient-text">6+</p>
-                    <p class="text-muted text-sm mt-1">Featured Projects</p>
-                </div>
-                <div>
-                    <p class="display-font text-3xl font-bold gradient-text">3</p>
-                    <p class="text-muted text-sm mt-1">Core Technologies</p>
-                </div>
-                <div>
-                    <p class="display-font text-3xl font-bold gradient-text">2024</p>
-                    <p class="text-muted text-sm mt-1">University Journey</p>
-                </div>
-                <div>
-                    <p class="display-font text-3xl font-bold gradient-text">Always</p>
-                    <p class="text-muted text-sm mt-1">Learning and Growing</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- About -->
-        <section id="about" class="py-24 md:py-32">
-            <div class="max-w-7xl mx-auto px-5 md:px-8">
-                <div class="grid md:grid-cols-2 gap-16 items-center">
-                    <div class="reveal">
-                        <p class="section-label mb-4">About Me</p>
-                        <h2 class="section-title">
-                            A journey driven by <span class="gradient-text">curiosity and ambition.</span>
-                        </h2>
-
-                        <div class="mt-7 space-y-5 text-muted leading-8">
-                            <p>
-                                My journey into web development started through friends who introduced me to coding. What began as curiosity gradually became something I genuinely enjoy.
-                            </p>
-
-                            <p>
-                                I took online classes and continued learning independently. As I gained confidence, I started building projects using Spck Editor and Visual Studio Code. Along the way, I learned how to deploy websites and work with platforms like Netlify and Cloudflare.
-                            </p>
-
-                            <p>
-                                Every project has taught me something new. I've built websites and applications, explored different tools and continued improving my understanding of frontend development.
-                            </p>
-
-                            <p>
-                                My aim is to build a rewarding career as a frontend developer, grow into a skilled software engineer and eventually establish my own successful technology enterprise.
-                            </p>
-                        </div>
-
-                        <p class="display-font text-lg font-semibold text-white mt-7">
-                            "I'm not just learning to write code. I'm building towards something bigger."
-                        </p>
-
-                        <a href="#contact" class="inline-flex items-center gap-2 mt-8 text-violet-300 font-semibold hover:text-white transition">
-                            Let's work together <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-
-                    <div class="reveal">
-                        <div class="rounded-3xl overflow-hidden border border-white/10">
-                            <img src="img3.jpg" alt="Bashiru Muniru working on web development" class="w-full h-[430px] object-cover" loading="lazy">
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-4 mt-4">
-                            <div class="card p-5">
-                                <i class="fa-solid fa-graduation-cap text-violet-300 text-xl"></i>
-                                <p class="font-semibold mt-3">Student</p>
-                                <p class="text-muted text-sm mt-1">University of Benin</p>
-                            </div>
-                            <div class="card p-5">
-                                <i class="fa-solid fa-code text-violet-300 text-xl"></i>
-                                <p class="font-semibold mt-3">Developer</p>
-                                <p class="text-muted text-sm mt-1">Frontend Development</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <section id="skills" class="py-24 bg-white/[0.018] border-y border-white/10">
-            <div class="max-w-7xl mx-auto px-5 md:px-8">
-                <div class="max-w-2xl reveal">
-                    <p class="section-label mb-4">My Skills</p>
-                    <h2 class="section-title">Tools I use to <span class="gradient-text">bring ideas to life.</span></h2>
-                    <p class="text-muted leading-7 mt-5">
-                        I'm continuously developing my technical skills and learning better ways to build modern web experiences.
-                    </p>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-8 mt-14">
-                    <div class="card p-7 reveal">
-                        <div class="flex items-center gap-3 mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-violet-500/15 flex items-center justify-center text-violet-300">
-                                <i class="fa-solid fa-laptop-code text-lg"></i>
-                            </div>
-                            <h3 class="display-font text-xl font-bold">Frontend Development</h3>
-                        </div>
-
-                        <div class="flex flex-wrap gap-3">
-                            <span class="skill-tag"><i class="fa-brands fa-html5 text-orange-400"></i> HTML5</span>
-                            <span class="skill-tag"><i class="fa-brands fa-css3-alt text-blue-400"></i> CSS3</span>
-                            <span class="skill-tag"><i class="fa-brands fa-js text-yellow-300"></i> JavaScript</span>
-                            <span class="skill-tag"><i class="fa-solid fa-mobile-screen text-violet-300"></i> Responsive Design</span>
-                            <span class="skill-tag"><i class="fa-solid fa-wand-magic-sparkles text-pink-300"></i> UI Styling</span>
-                        </div>
-                    </div>
-
-                    <div class="card p-7 reveal">
-                        <div class="flex items-center gap-3 mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-300">
-                                <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
-                            </div>
-                            <h3 class="display-font text-xl font-bold">Tools and Platforms</h3>
-                        </div>
-
-                        <div class="flex flex-wrap gap-3">
-                            <span class="skill-tag"><i class="fa-brands fa-github"></i> GitHub</span>
-                            <span class="skill-tag"><i class="fa-solid fa-cloud"></i> Cloudflare</span>
-                            <span class="skill-tag"><i class="fa-solid fa-globe"></i> Netlify</span>
-                            <span class="skill-tag"><i class="fa-solid fa-database"></i> Supabase</span>
-                            <span class="skill-tag"><i class="fa-solid fa-code"></i> VS Code</span>
-                            <span class="skill-tag"><i class="fa-solid fa-mobile-screen"></i> Spck Editor</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-8 card p-7 reveal">
-                    <h3 class="display-font text-xl font-bold mb-3">My approach to learning</h3>
-                    <p class="text-muted leading-7">
-                        I believe the best way to improve is by building real projects, solving problems and staying open to new technologies. I focus on understanding what I build instead of simply copying code.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" class="py-24 md:py-32">
-            <div class="max-w-7xl mx-auto px-5 md:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-7 reveal">
-                    <div>
-                        <p class="section-label mb-4">Selected Work</p>
-                        <h2 class="section-title">Some things I've <span class="gradient-text">built.</span></h2>
-                        <p class="text-muted mt-5 max-w-xl leading-7">
-                            A selection of projects I've worked on while learning, experimenting and developing my skills.
-                        </p>
-                    </div>
-
-                    <a href="https://github.com/Neptune-Git-Bro" target="_blank" rel="noopener noreferrer" class="secondary-btn rounded-full px-5 py-3 text-sm font-semibold whitespace-nowrap">
-                        More on GitHub <i class="fa-brands fa-github ml-2"></i>
-                    </a>
-                </div>
-
-                <div class="flex flex-wrap gap-3 mt-10 reveal">
-                    <button class="project-filter active" data-filter="all">All Projects</button>
-                    <button class="project-filter" data-filter="website">Websites</button>
-                    <button class="project-filter" data-filter="application">Applications</button>
-                </div>
-
-                <div id="project-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-
-                    <article class="card p-4 project-card reveal" data-category="application">
-                        <div class="overflow-hidden rounded-xl">
-                            <img class="project-image" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80" alt="Online reading platform preview" loading="lazy">
-                        </div>
-                        <div class="pt-5">
-                            <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Reading Platform</p>
-                            <h3 class="display-font text-xl font-bold mt-2">Neptune Reads</h3>
-                            <p class="text-muted text-sm leading-6 mt-3">A digital reading project designed to make discovering and exploring books easier.</p>
-                            <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400">
-                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                            </div>
-                            <a href="https://neptune-reads.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="card p-4 project-card reveal" data-category="website">
-                        <div class="overflow-hidden rounded-xl">
-                            <img class="project-image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="Fashion and lifestyle website preview" loading="lazy">
-                        </div>
-                        <div class="pt-5">
-                            <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Website</p>
-                            <h3 class="display-font text-xl font-bold mt-2">Happies Hub</h3>
-                            <p class="text-muted text-sm leading-6 mt-3">A web project focused on presenting products and creating a clear browsing experience.</p>
-                            <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400">
-                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                            </div>
-                            <a href="https://happies-hub.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="card p-4 project-card reveal" data-category="website">
-                        <div class="overflow-hidden rounded-xl">
-                            <img class="project-image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="Collection website preview" loading="lazy">
-                        </div>
-                        <div class="pt-5">
-                            <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Website</p>
-                            <h3 class="display-font text-xl font-bold mt-2">Ethereals Collection</h3>
-                            <p class="text-muted text-sm leading-6 mt-3">A collection-focused website with a clean layout and product presentation.</p>
-                            <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400">
-                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                            </div>
-                            <a href="https://ethereals-collection.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="card p-4 project-card reveal" data-category="website">
-                        <div class="overflow-hidden rounded-xl">
-                            <img class="project-image" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Product website preview" loading="lazy">
-                        </div>
-                        <div class="pt-5">
-                            <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Website</p>
-                            <h3 class="display-font text-xl font-bold mt-2">The Greater Bull</h3>
-                            <p class="text-muted text-sm leading-6 mt-3">A business website project built to present a brand and its online presence.</p>
-                            <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400">
-                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                            </div>
-                            <a href="https://thegreaterbull.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="card p-4 project-card reveal" data-category="website">
-                        <div class="overflow-hidden rounded-xl">
-                            <img class="project-image" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80" alt="Creative website preview" loading="lazy">
-                        </div>
-                        <div class="pt-5">
-                            <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Website</p>
-                            <h3 class="display-font text-xl font-bold mt-2">Chill Army Culture</h3>
-                            <p class="text-muted text-sm leading-6 mt-3">A creative web project exploring visual presentation and frontend development.</p>
-                            <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400">
-                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                            </div>
-                            <a href="https://neptune-git-bro.github.io/Chill-Army-Culture/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="card p-4 project-card reveal" data-category="application">
-                        <div class="overflow-hidden rounded-xl">
-                            <img class="project-image" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80" alt="AI application preview" loading="lazy">
-                        </div>
-                        <div class="pt-5">
-                            <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Web Application</p>
-                            <h3 class="display-font text-xl font-bold mt-2">Neptune AI</h3>
-                            <p class="text-muted text-sm leading-6 mt-3">An AI assistant project exploring interactive web experiences and application development.</p>
-                            <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400">
-                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                            </div>
-                            <a href="https://my-ai-assistant.rulemoni8.workers.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                            <a href="https://github.com/Neptune-Git-Bro/My-AI-Assistant" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-3 ml-3 text-sm font-semibold text-gray-400 hover:text-white">
-                                Source Code <i class="fa-brands fa-github"></i>
-                            </a>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Services -->
-        <section id="services" class="py-24 bg-white/[0.018] border-y border-white/10">
-            <div class="max-w-7xl mx-auto px-5 md:px-8">
-                <div class="text-center max-w-2xl mx-auto reveal">
-                    <p class="section-label mb-4">What I Can Do</p>
-                    <h2 class="section-title">Services and <span class="gradient-text">solutions.</span></h2>
-                    <p class="text-muted mt-5 leading-7">
-                        I enjoy turning ideas into functional, accessible and responsive web experiences.
-                    </p>
-                </div>
-
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
-                    <div class="card p-7 reveal">
-                        <div class="w-12 h-12 rounded-xl bg-violet-500/15 flex items-center justify-center text-violet-300 text-xl">
-                            <i class="fa-solid fa-window-maximize"></i>
-                        </div>
-                        <h3 class="display-font text-xl font-bold mt-6">Website Development</h3>
-                        <p class="text-muted leading-7 text-sm mt-3">Building responsive websites that work across mobile phones, tablets and desktop screens.</p>
-                    </div>
-
-                    <div class="card p-7 reveal">
-                        <div class="w-12 h-12 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-300 text-xl">
-                            <i class="fa-solid fa-pen-ruler"></i>
-                        </div>
-                        <h3 class="display-font text-xl font-bold mt-6">Frontend Design</h3>
-                        <p class="text-muted leading-7 text-sm mt-3">Creating clean interfaces with thoughtful layouts, consistent styling and easy navigation.</p>
-                    </div>
-
-                    <div class="card p-7 reveal">
-                        <div class="w-12 h-12 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-300 text-xl">
-                            <i class="fa-solid fa-screwdriver-wrench"></i>
-                        </div>
-                        <h3 class="display-font text-xl font-bold mt-6">Website Improvements</h3>
-                        <p class="text-muted leading-7 text-sm mt-3">Helping improve existing websites through layout updates, responsive fixes and frontend adjustments.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="py-24 md:py-32">
-            <div class="max-w-7xl mx-auto px-5 md:px-8">
-                <div class="grid lg:grid-cols-2 gap-16">
-                    <div class="reveal">
-                        <p class="section-label mb-4">Get In Touch</p>
-                        <h2 class="section-title">Have an idea? <span class="gradient-text">Let's build it.</span></h2>
-                        <p class="text-muted leading-8 mt-6 max-w-lg">
-                            Whether you have a project in mind, need a website or simply want to connect, I'd be glad to hear from you.
-                        </p>
-
-                        <div class="space-y-6 mt-10">
-                            <a href="mailto:rulemoni8@gmail.com" class="flex items-center gap-4 group">
-                                <div class="w-12 h-12 rounded-xl glass flex items-center justify-center text-violet-300">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-muted">Email</p>
-                                    <p class="font-semibold group-hover:text-violet-300 transition">rulemoni8@gmail.com</p>
-                                </div>
-                            </a>
-
-                            <a href="https://wa.me/2347050304562" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group">
-                                <div class="w-12 h-12 rounded-xl glass flex items-center justify-center text-green-400">
-                                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-muted">WhatsApp</p>
-                                    <p class="font-semibold group-hover:text-violet-300 transition">Send me a message</p>
-                                </div>
-                            </a>
-
-                            <a href="https://github.com/Neptune-Git-Bro" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group">
-                                <div class="w-12 h-12 rounded-xl glass flex items-center justify-center">
-                                    <i class="fa-brands fa-github text-xl"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-muted">GitHub</p>
-                                    <p class="font-semibold group-hover:text-violet-300 transition">View my repositories</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="card p-6 sm:p-8 reveal">
-                        <h3 class="display-font text-2xl font-bold">Send a message</h3>
-                        <p class="text-muted text-sm mt-2 mb-7">Fill in the details and choose how to send your message.</p>
-
-                        <form id="contact-form" class="space-y-5">
-                            <div>
-                                <label for="name" class="block text-sm font-medium mb-2">Your name</label>
-                                <input class="form-input" id="name" name="name" type="text" placeholder="Enter your name" required>
-                            </div>
-
-                            <div>
-                                <label for="email" class="block text-sm font-medium mb-2">Your email</label>
-                                <input class="form-input" id="email" name="email" type="email" placeholder="Enter your email" required>
-                            </div>
-
-                            <div>
-                                <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
-                                <input class="form-input" id="subject" name="subject" type="text" placeholder="What is this about?" required>
-                            </div>
-
-                            <div>
-                                <label for="message" class="block text-sm font-medium mb-2">Message</label>
-                                <textarea class="form-input resize-y" id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row gap-3">
-                                <button type="submit" class="primary-btn rounded-xl px-5 py-3 font-semibold text-sm flex-1">
-                                    <i class="fa-solid fa-envelope mr-2"></i> Send Email
-                                </button>
-                                <button type="button" id="whatsapp-submit" class="secondary-btn rounded-xl px-5 py-3 font-semibold text-sm flex-1">
-                                    <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp
-                                </button>
-                            </div>
-
-                            <p class="text-xs text-muted leading-5">
-                                Email opens your email application with your message prepared. WhatsApp opens a chat with your message prepared. Nothing is sent automatically.
-                            </p>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/10 bg-white/[0.015]">
-        <div class="max-w-7xl mx-auto px-5 md:px-8 py-9">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div>
-                    <a href="#home" class="display-font text-xl font-bold">
-                        Bashiru<span class="gradient-text"> Muniru</span>
-                    </a>
-                    <p class="text-muted text-sm mt-2">Building, learning and growing through technology.</p>
-                </div>
-
-                <div class="flex items-center gap-5 text-gray-400 text-lg">
-                    <a href="https://github.com/Neptune-Git-Bro" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.facebook.com/profile.php?id=61579705893233" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="https://www.tiktok.com/@mr_moontoshi" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hover:text-white"><i class="fa-brands fa-tiktok"></i></a>
-                    <a href="https://t.me/Neptune_114" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="hover:text-white"><i class="fa-brands fa-telegram"></i></a>
-                </div>
-            </div>
-
-            <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted">
-                <p>© <span id="year"></span> Bashiru Muniru. All rights reserved.</p>
-                <a href="#home" class="hover:text-white">Back to top ↑</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile navigation
-        const menuButton = document.getElementById('menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        menuButton.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.toggle('open');
-            menuButton.setAttribute('aria-expanded', String(isOpen));
-            menuButton.innerHTML = isOpen
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
-        });
-
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('open');
-                menuButton.setAttribute('aria-expanded', 'false');
-                menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            });
-        });
-
-        // Project filtering
-        const filterButtons = document.querySelectorAll('.project-filter');
-        const projectCards = document.querySelectorAll('.project-card');
-
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const filter = button.dataset.filter;
-
-                filterButtons.forEach(item => item.classList.remove('active'));
-                button.classList.add('active');
-
-                projectCards.forEach(card => {
-                    const matches = filter === 'all' || card.dataset.category === filter;
-                    card.style.display = matches ? '' : 'none';
-                });
-            });
-        });
-
-        // Contact form: prepare an email
-        const contactForm = document.getElementById('contact-form');
-
-        function getMessageDetails() {
-            return {
-                name: document.getElementById('name').value.trim(),
-                email: document.getElementById('email').value.trim(),
-                subject: document.getElementById('subject').value.trim(),
-                message: document.getElementById('message').value.trim()
-            };
-        }
-
-        contactForm.addEventListener('submit', event => {
-            event.preventDefault();
-
-            if (!contactForm.reportValidity()) return;
-
-            const details = getMessageDetails();
-            const body =
-                `Name: ${details.name}\n` +
-                `Email: ${details.email}\n\n` +
-                `${details.message}`;
-
-            const mailto = `mailto:rulemoni8@gmail.com?subject=${encodeURIComponent(details.subject)}&body=${encodeURIComponent(body)}`;
-
-            window.location.href = mailto;
-        });
-
-        // Contact form: prepare a WhatsApp message
-        document.getElementById('whatsapp-submit').addEventListener('click', () => {
-            if (!contactForm.reportValidity()) return;
-
-            const details = getMessageDetails();
-            const message =
-                `Hello Bashiru, my name is ${details.name}.\n` +
-                `My email: ${details.email}\n` +
-                `Subject: ${details.subject}\n\n` +
-                `${details.message}`;
-
-            const url = `https://wa.me/2347050304562?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        });
-
-        // Reveal sections as they enter the screen
-        const revealObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll('.reveal').forEach(element => {
-            revealObserver.observe(element);
-        });
-
-        // Highlight the active navigation link
-        const sections = document.querySelectorAll('main section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        const sectionObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navLinks.forEach(link => {
-                        link.classList.toggle(
-                            'active',
-                            link.getAttribute('href') === `#${entry.target.id}`
-                        );
-                    });
-                }
-            });
-        }, { rootMargin: '-35% 0px -55% 0px' });
-
-        sections.forEach(section => sectionObserver.observe(section));
-
-        // Current year
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+<header class="fixed top-0 left-0 right-0 z-50 glass">
+<nav class="max-w-7xl mx-auto px-5 md:px-8 h-[76px] flex items-center justify-between">
+
+<a href="#home" class="flex items-center gap-3 display-font text-xl md:text-2xl font-bold tracking-tight">
+ <div class="w-10 h-10 rounded-xl overflow-hidden border border-white/15 shrink-0">
+  <img src="img2.jpg" alt="Bashiru Muniru" class="w-full h-full object-cover">
+ </div>
+ <span>Bashiru <span class="gradient-text">Muniru</span></span>
+</a>
+
+<div class="hidden md:flex items-center gap-8 text-sm font-medium">
+ <a href="#home" class="nav-link active">Home</a>
+ <a href="#about" class="nav-link">About</a>
+ <a href="#skills" class="nav-link">Skills</a>
+ <a href="#projects" class="nav-link">Projects</a>
+ <a href="#services" class="nav-link">Services</a>
+ <a href="#contact" class="nav-link">Contact</a>
+</div>
+
+<a href="#contact" class="hidden md:inline-flex primary-btn px-5 py-2.5 rounded-full text-sm font-semibold">Let's Talk</a>
+
+<button id="menu-button" class="md:hidden text-xl p-2" aria-label="Open navigation menu" aria-expanded="false">
+ <i class="fa-solid fa-bars"></i>
+</button>
+</nav>
+
+<div id="mobile-menu" class="md:hidden px-5 pb-5 border-t border-white/10">
+ <div class="flex flex-col gap-4 pt-5 text-sm">
+  <a href="#home" class="nav-link">Home</a>
+  <a href="#about" class="nav-link">About</a>
+  <a href="#skills" class="nav-link">Skills</a>
+  <a href="#projects" class="nav-link">Projects</a>
+  <a href="#services" class="nav-link">Services</a>
+  <a href="#contact" class="nav-link">Contact</a>
+ </div>
+</div>
+</header>
+
+<main>
+
+<!-- Hero -->
+<section id="home" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+<div class="hero-glow top-10 -left-40"></div>
+<div class="hero-glow bottom-0 right-0"></div>
+
+<div class="relative max-w-7xl mx-auto px-5 md:px-8 w-full grid md:grid-cols-2 gap-14 items-center">
+
+<div class="reveal">
+ <p class="section-label mb-5">Frontend Developer</p>
+ <h1 class="display-font text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight">
+  Building ideas into
+  <span class="gradient-text">digital experiences.</span>
+ </h1>
+ <p class="text-muted text-base md:text-lg leading-8 mt-7 max-w-xl">
+  I'm Bashiru Muniru, a frontend developer passionate about creating responsive websites, useful digital products and experiences that make a difference.
+ </p>
+
+ <div class="flex flex-wrap gap-4 mt-9">
+  <a href="#projects" class="primary-btn rounded-full px-7 py-3.5 font-semibold text-sm">Explore My Work <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a>
+  <a href="#contact" class="secondary-btn rounded-full px-7 py-3.5 font-semibold text-sm">Get In Touch</a>
+ </div>
+
+ <div class="flex items-center gap-5 mt-10 text-xl text-gray-400">
+  <a href="https://github.com/Neptune-Git-Bro" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.facebook.com/profile.php?id=61579705893233" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+  <a href="https://www.tiktok.com/@mr_moontoshi" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hover:text-white"><i class="fa-brands fa-tiktok"></i></a>
+  <a href="https://t.me/Neptune_114" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="hover:text-white"><i class="fa-brands fa-telegram"></i></a>
+ </div>
+</div>
+
+<div class="reveal flex justify-center md:justify-end">
+ <div class="relative w-full max-w-[390px]">
+  <div class="absolute -inset-5 rounded-full bg-violet-500/10 blur-3xl"></div>
+  <div class="profile-frame aspect-[4/5] max-h-[490px] relative">
+   <img src="img2.jpg" alt="Portrait of Bashiru Muniru" loading="eager">
+  </div>
+  <div class="glass absolute -bottom-5 -left-5 sm:-left-10 rounded-2xl p-4 shadow-xl">
+   <p class="text-xs text-muted">My focus</p>
+   <p class="font-semibold mt-1">Learning. Building. Improving.</p>
+  </div>
+ </div>
+</div>
+
+</div>
+</section>
+
+<!-- Quick facts -->
+<section class="border-y border-white/10 bg-white/[0.015]">
+<div class="max-w-7xl mx-auto px-5 md:px-8 py-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+ <div><p class="display-font text-3xl font-bold gradient-text">6+</p><p class="text-muted text-sm mt-1">Featured Projects</p></div>
+ <div><p class="display-font text-3xl font-bold gradient-text">3</p><p class="text-muted text-sm mt-1">Core Technologies</p></div>
+ <div><p class="display-font text-3xl font-bold gradient-text">2024</p><p class="text-muted text-sm mt-1">University Journey</p></div>
+ <div><p class="display-font text-3xl font-bold gradient-text">Always</p><p class="text-muted text-sm mt-1">Learning and Growing</p></div>
+</div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-24 md:py-32">
+<div class="max-w-7xl mx-auto px-5 md:px-8">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+
+<div class="reveal">
+ <p class="section-label mb-4">About Me</p>
+ <h2 class="section-title">A journey driven by <span class="gradient-text">curiosity and ambition.</span></h2>
+
+ <div class="mt-7 space-y-5 text-muted leading-8">
+  <p>My journey into web development started through friends who introduced me to coding. What began as curiosity gradually grew into a passion for building things with technology.</p>
+
+  <p>I took online classes, explored new concepts and continued learning independently. Along the way, I started building projects with Spck Editor and Visual Studio Code, while learning how to deploy and manage websites using platforms like Netlify and Cloudflare.</p>
+
+  <p>I believe growth comes from staying curious and being willing to learn. I enjoy learning from other developers, listening to different perspectives, accepting constructive corrections and improving through feedback. I don't see corrections as setbacks. I see them as opportunities to become better at what I do.</p>
+
+  <p>Every project teaches me something new, and every challenge pushes me to think differently. My goal is to build a rewarding career as a frontend developer, grow into a skilled software engineer, create useful digital products and eventually establish a successful tech enterprise of my own.</p>
+ </div>
+
+ <p class="display-font text-lg font-semibold text-white mt-7">
+  "I'm not just learning to write code. I'm building towards something bigger."
+ </p>
+
+ <a href="#contact" class="inline-flex items-center gap-2 mt-8 text-violet-300 font-semibold hover:text-white">
+  Let's work together <i class="fa-solid fa-arrow-right"></i>
+ </a>
+</div>
+
+<div class="reveal">
+ <div class="rounded-3xl overflow-hidden border border-white/10">
+  <img src="img3.jpg" alt="Bashiru Muniru working on web development" class="w-full h-[430px] object-cover" loading="lazy">
+ </div>
+ <div class="grid grid-cols-2 gap-4 mt-4">
+  <div class="card p-5">
+   <i class="fa-solid fa-graduation-cap text-violet-300 text-xl"></i>
+   <p class="font-semibold mt-3">Student</p>
+   <p class="text-muted text-sm mt-1">University of Benin</p>
+  </div>
+  <div class="card p-5">
+   <i class="fa-solid fa-code text-violet-300 text-xl"></i>
+   <p class="font-semibold mt-3">Developer</p>
+   <p class="text-muted text-sm mt-1">Frontend Development</p>
+  </div>
+ </div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-24 bg-white/[0.018] border-y border-white/10">
+<div class="max-w-7xl mx-auto px-5 md:px-8">
+
+<div class="max-w-2xl reveal">
+ <p class="section-label mb-4">My Skills</p>
+ <h2 class="section-title">Tools I use to <span class="gradient-text">bring ideas to life.</span></h2>
+ <p class="text-muted leading-7 mt-5">I'm continuously developing my technical skills and learning better ways to build modern web experiences.</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-8 mt-14">
+
+<div class="card p-7 reveal">
+ <div class="flex items-center gap-3 mb-6">
+  <div class="w-11 h-11 rounded-xl bg-violet-500/15 flex items-center justify-center text-violet-300"><i class="fa-solid fa-laptop-code text-lg"></i></div>
+  <h3 class="display-font text-xl font-bold">Frontend Development</h3>
+ </div>
+ <div class="flex flex-wrap gap-3">
+  <span class="skill-tag"><i class="fa-brands fa-html5 text-orange-400"></i> HTML5</span>
+  <span class="skill-tag"><i class="fa-brands fa-css3-alt text-blue-400"></i> CSS3</span>
+  <span class="skill-tag"><i class="fa-brands fa-js text-yellow-300"></i> JavaScript</span>
+  <span class="skill-tag"><i class="fa-solid fa-mobile-screen text-violet-300"></i> Responsive Design</span>
+  <span class="skill-tag"><i class="fa-solid fa-wand-magic-sparkles text-pink-300"></i> UI Styling</span>
+ </div>
+</div>
+
+<div class="card p-7 reveal">
+ <div class="flex items-center gap-3 mb-6">
+  <div class="w-11 h-11 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-300"><i class="fa-solid fa-screwdriver-wrench text-lg"></i></div>
+  <h3 class="display-font text-xl font-bold">Tools and Platforms</h3>
+ </div>
+ <div class="flex flex-wrap gap-3">
+  <span class="skill-tag"><i class="fa-brands fa-github"></i> GitHub</span>
+  <span class="skill-tag"><i class="fa-solid fa-cloud"></i> Cloudflare</span>
+  <span class="skill-tag"><i class="fa-solid fa-globe"></i> Netlify</span>
+  <span class="skill-tag"><i class="fa-solid fa-database"></i> Supabase</span>
+  <span class="skill-tag"><i class="fa-solid fa-code"></i> VS Code</span>
+  <span class="skill-tag"><i class="fa-solid fa-mobile-screen"></i> Spck Editor</span>
+ </div>
+</div>
+
+</div>
+
+<div class="mt-8 card p-7 reveal">
+ <h3 class="display-font text-xl font-bold mb-3">My approach to learning</h3>
+ <p class="text-muted leading-7">
+  I believe the best way to improve is by building real projects, solving problems and staying open to new technologies. I enjoy learning from other developers, exchanging ideas, listening to feedback and taking corrections as opportunities to grow. I'm always willing to learn something new, improve my approach and become better with every project. I focus on understanding what I build instead of simply copying code.
+ </p>
+</div>
+
+</div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="py-24 md:py-32">
+<div class="max-w-7xl mx-auto px-5 md:px-8">
+
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-7 reveal">
+ <div>
+  <p class="section-label mb-4">Selected Work</p>
+  <h2 class="section-title">Some things I've <span class="gradient-text">built.</span></h2>
+  <p class="text-muted mt-5 max-w-xl leading-7">A selection of projects I've worked on while learning, experimenting and developing my skills.</p>
+ </div>
+ <a href="https://github.com/Neptune-Git-Bro" target="_blank" rel="noopener noreferrer" class="secondary-btn rounded-full px-5 py-3 text-sm font-semibold whitespace-nowrap">
+  More on GitHub <i class="fa-brands fa-github ml-2"></i>
+ </a>
+</div>
+
+<div class="flex flex-wrap gap-3 mt-10 reveal">
+ <button class="project-filter active" data-filter="all">All Projects</button>
+ <button class="project-filter" data-filter="website">Websites</button>
+ <button class="project-filter" data-filter="application">Applications</button>
+</div>
+
+<div id="project-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+
+<article class="card p-4 project-card reveal" data-category="application">
+ <div class="project-icon"><i class="fa-solid fa-book-open"></i></div>
+ <div class="pt-5">
+  <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Reading Platform</p>
+  <h3 class="display-font text-xl font-bold mt-2">Neptune Reads</h3>
+  <p class="text-muted text-sm leading-6 mt-3">A digital reading project designed to make discovering and exploring books easier.</p>
+  <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <a href="https://neptune-reads.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+ </div>
+</article>
+
+<article class="card p-4 project-card reveal" data-category="website">
+ <div class="project-icon"><i class="fa-solid fa-layer-group"></i></div>
+ <div class="pt-5">
+  <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Website</p>
+  <h3 class="display-font text-xl font-bold mt-2">Happies Hub</h3>
+  <p class="text-muted text-sm leading-6 mt-3">A web project focused on presenting products and creating a clear browsing experience.</p>
+  <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <a href="https://happies-hub.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+ </div>
+</article>
+
+<article class="card p-4 project-card reveal" data-category="website">
+ <div class="project-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+ <div class="pt-5">
+  <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Website</p>
+  <h3 class="display-font text-xl font-bold mt-2">Ethereals Collection</h3>
+  <p class="text-muted text-sm leading-6 mt-3">A collection-focused website with a clean layout and product presentation.</p>
+  <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <a href="https://ethereals-collection.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+ </div>
+</article>
+
+<article class="card p-4 project-card reveal" data-category="website">
+ <div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
+ <div class="pt-5">
+  <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Website</p>
+  <h3 class="display-font text-xl font-bold mt-2">The Greater Bull</h3>
+  <p class="text-muted text-sm leading-6 mt-3">A business website project built to present a brand and its online presence.</p>
+  <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <a href="https://thegreaterbull.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+ </div>
+</article>
+
+<article class="card p-4 project-card reveal" data-category="website">
+ <div class="project-icon"><i class="fa-solid fa-users"></i></div>
+ <div class="pt-5">
+  <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Website</p>
+  <h3 class="display-font text-xl font-bold mt-2">Chill Army Culture</h3>
+  <p class="text-muted text-sm leading-6 mt-3">A creative web project exploring visual presentation and frontend development.</p>
+  <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <a href="https://neptune-git-bro.github.io/Chill-Army-Culture/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+ </div>
+</article>
+
+<article class="card p-4 project-card reveal" data-category="application">
+ <div class="project-icon"><i class="fa-solid fa-robot"></i></div>
+ <div class="pt-5">
+  <p class="text-xs text-violet-300 font-semibold uppercase tracking-wider">Web Application</p>
+  <h3 class="display-font text-xl font-bold mt-2">Neptune AI</h3>
+  <p class="text-muted text-sm leading-6 mt-3">An AI assistant project exploring interactive web experiences and application development.</p>
+  <div class="flex flex-wrap gap-2 mt-4 text-xs text-gray-400"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+  <a href="https://my-ai-assistant.rulemoni8.workers.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-300 hover:text-white">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  <a href="https://github.com/Neptune-Git-Bro/My-AI-Assistant" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-3 ml-3 text-sm font-semibold text-gray-400 hover:text-white">Source Code <i class="fa-brands fa-github"></i></a>
+ </div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-24 bg-white/[0.018] border-y border-white/10">
+<div class="max-w-7xl mx-auto px-5 md:px-8">
+
+<div class="text-center max-w-2xl mx-auto reveal">
+ <p class="section-label mb-4">What I Can Do</p>
+ <h2 class="section-title">Services and <span class="gradient-text">solutions.</span></h2>
+ <p class="text-muted mt-5 leading-7">I enjoy turning ideas into functional, accessible and responsive web experiences.</p>
+</div>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
+
+<div class="card p-7 reveal">
+ <div class="w-12 h-12 rounded-xl bg-violet-500/15 flex items-center justify-center text-violet-300 text-xl"><i class="fa-solid fa-window-maximize"></i></div>
+ <h3 class="display-font text-xl font-bold mt-6">Website Development</h3>
+ <p class="text-muted leading-7 text-sm mt-3">Building responsive websites that work across mobile phones, tablets and desktop screens.</p>
+</div>
+
+<div class="card p-7 reveal">
+ <div class="w-12 h-12 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-300 text-xl"><i class="fa-solid fa-pen-ruler"></i></div>
+ <h3 class="display-font text-xl font-bold mt-6">Frontend Design</h3>
+ <p class="text-muted leading-7 text-sm mt-3">Creating clean interfaces with thoughtful layouts, consistent styling and easy navigation.</p>
+</div>
+
+<div class="card p-7 reveal">
+ <div class="w-12 h-12 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-300 text-xl"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+ <h3 class="display-font text-xl font-bold mt-6">Website Improvements</h3>
+ <p class="text-muted leading-7 text-sm mt-3">Helping improve existing websites through layout updates, responsive fixes and frontend adjustments.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-24 md:py-32">
+<div class="max-w-7xl mx-auto px-5 md:px-8">
+<div class="grid lg:grid-cols-2 gap-16">
+
+<div class="reveal">
+ <p class="section-label mb-4">Get In Touch</p>
+ <h2 class="section-title">Have an idea? <span class="gradient-text">Let's build it.</span></h2>
+ <p class="text-muted leading-8 mt-6 max-w-lg">Whether you have a project in mind, need a website or simply want to connect, I'd be glad to hear from you.</p>
+
+ <div class="space-y-6 mt-10">
+
+  <a href="mailto:rulemoni8@gmail.com" class="flex items-center gap-4 group">
+   <div class="w-12 h-12 rounded-xl glass flex items-center justify-center text-violet-300"><i class="fa-solid fa-envelope"></i></div>
+   <div><p class="text-xs text-muted">Email</p><p class="font-semibold group-hover:text-violet-300">rulemoni8@gmail.com</p></div>
+  </a>
+
+  <a href="https://wa.me/2347050304562" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group">
+   <div class="w-12 h-12 rounded-xl glass flex items-center justify-center text-green-400"><i class="fa-brands fa-whatsapp text-xl"></i></div>
+   <div><p class="text-xs text-muted">WhatsApp</p><p class="font-semibold group-hover:text-violet-300">Send me a message</p></div>
+  </a>
+
+  <a href="https://github.com/Neptune-Git-Bro" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group">
+   <div class="w-12 h-12 rounded-xl glass flex items-center justify-center"><i class="fa-brands fa-github text-xl"></i></div>
+   <div><p class="text-xs text-muted">GitHub</p><p class="font-semibold group-hover:text-violet-300">View my repositories</p></div>
+  </a>
+
+ </div>
+</div>
+
+<div class="card p-6 sm:p-8 reveal">
+ <h3 class="display-font text-2xl font-bold">Send a message</h3>
+ <p class="text-muted text-sm mt-2 mb-7">Fill in the details and choose how to send your message.</p>
+
+ <form id="contact-form" class="space-y-5">
+  <div>
+   <label for="name" class="block text-sm font-medium mb-2">Your name</label>
+   <input class="form-input" id="name" name="name" type="text" placeholder="Enter your name" required>
+  </div>
+  <div>
+   <label for="email" class="block text-sm font-medium mb-2">Your email</label>
+   <input class="form-input" id="email" name="email" type="email" placeholder="Enter your email" required>
+  </div>
+  <div>
+   <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
+   <input class="form-input" id="subject" name="subject" type="text" placeholder="What is this about?" required>
+  </div>
+  <div>
+   <label for="message" class="block text-sm font-medium mb-2">Message</label>
+   <textarea class="form-input resize-y" id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-3">
+   <button type="submit" class="primary-btn rounded-xl px-5 py-3 font-semibold text-sm flex-1"><i class="fa-solid fa-envelope mr-2"></i> Send Email</button>
+   <button type="button" id="whatsapp-submit" class="secondary-btn rounded-xl px-5 py-3 font-semibold text-sm flex-1"><i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp</button>
+  </div>
+
+  <p class="text-xs text-muted leading-5">Email opens your email application with your message prepared. WhatsApp opens a chat with your message prepared. Nothing is sent automatically.</p>
+ </form>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-white/10 bg-white/[0.015]">
+<div class="max-w-7xl mx-auto px-5 md:px-8 py-9">
+<div class="flex flex-col md:flex-row items-center justify-between gap-6">
+ <div>
+  <a href="#home" class="display-font text-xl font-bold">Bashiru<span class="gradient-text"> Muniru</span></a>
+  <p class="text-muted text-sm mt-2">Building, learning and growing through technology.</p>
+ </div>
+
+ <div class="flex items-center gap-5 text-gray-400 text-lg">
+  <a href="https://github.com/Neptune-Git-Bro" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.facebook.com/profile.php?id=61579705893233" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+  <a href="https://www.tiktok.com/@mr_moontoshi" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hover:text-white"><i class="fa-brands fa-tiktok"></i></a>
+  <a href="https://t.me/Neptune_114" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="hover:text-white"><i class="fa-brands fa-telegram"></i></a>
+ </div>
+</div>
+
+<div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted">
+ <p>© <span id="year"></span> Bashiru Muniru. All rights reserved.</p>
+ <a href="#home" class="hover:text-white">Back to top ↑</a>
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile navigation
+const menuButton = document.getElementById('menu-button');
+const mobileMenu = document.getElementById('mobile-menu');
+
+menuButton.addEventListener('click', () => {
+ const isOpen = mobileMenu.classList.toggle('open');
+ menuButton.setAttribute('aria-expanded', String(isOpen));
+ menuButton.innerHTML = isOpen
+  ? '<i class="fa-solid fa-xmark"></i>'
+  : '<i class="fa-solid fa-bars"></i>';
+});
+
+document.querySelectorAll('#mobile-menu a').forEach(link => {
+ link.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  menuButton.setAttribute('aria-expanded','false');
+  menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+ });
+});
+
+// Project filtering
+const filterButtons = document.querySelectorAll('.project-filter');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterButtons.forEach(button => {
+ button.addEventListener('click', () => {
+  const filter = button.dataset.filter;
+  filterButtons.forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+
+  projectCards.forEach(card => {
+   const matches = filter === 'all' || card.dataset.category === filter;
+   card.style.display = matches ? '' : 'none';
+  });
+ });
+});
+
+// Contact form
+const contactForm = document.getElementById('contact-form');
+
+function getMessageDetails() {
+ return {
+  name: document.getElementById('name').value.trim(),
+  email: document.getElementById('email').value.trim(),
+  subject: document.getElementById('subject').value.trim(),
+  message: document.getElementById('message').value.trim()
+ };
+}
+
+contactForm.addEventListener('submit', event => {
+ event.preventDefault();
+ if (!contactForm.reportValidity()) return;
+
+ const details = getMessageDetails();
+ const body =
+  `Name: ${details.name}\n` +
+  `Email: ${details.email}\n\n` +
+  `${details.message}`;
+
+ const mailto = `mailto:rulemoni8@gmail.com?subject=${encodeURIComponent(details.subject)}&body=${encodeURIComponent(body)}`;
+ window.location.href = mailto;
+});
+
+document.getElementById('whatsapp-submit').addEventListener('click', () => {
+ if (!contactForm.reportValidity()) return;
+
+ const details = getMessageDetails();
+ const message =
+  `Hello Bashiru, my name is ${details.name}.\n` +
+  `My email: ${details.email}\n` +
+  `Subject: ${details.subject}\n\n` +
+  `${details.message}`;
+
+ const url = `https://wa.me/2347050304562?text=${encodeURIComponent(message)}`;
+ window.open(url,'_blank','noopener,noreferrer');
+});
+
+// Reveal sections
+const revealObserver = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if (entry.isIntersecting) {
+   entry.target.classList.add('visible');
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(element => {
+ revealObserver.observe(element);
+});
+
+// Active navigation
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const sectionObserver = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if (entry.isIntersecting) {
+   navLinks.forEach(link => {
+    link.classList.toggle('active',link.getAttribute('href') === `#${entry.target.id}`);
+   });
+  }
+ });
+},{rootMargin:'-35% 0px -55% 0px'});
+
+sections.forEach(section => sectionObserver.observe(section));
+
+// Current year
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
